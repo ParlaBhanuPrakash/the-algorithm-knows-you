@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: the-algorithm-knows-you-frontend
+    runtime: static
+    buildCommand: cd client && npm install && npm run build
+    staticPublishPath: client/dist

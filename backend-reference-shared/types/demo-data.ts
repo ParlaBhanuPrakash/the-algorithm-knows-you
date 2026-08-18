@@ -1,0 +1,130 @@
+import { Reel } from "./index.js";
+
+export const DEMO_REELS: Reel[] = [
+  {
+    id: "reel-001",
+    title: "When your code compiles first try",
+    description: "POV: Your Java code works on the first try and you don't know whether to celebrate or be suspicious. Every developer knows this feeling.",
+    category: "Entertainment",
+    creator: "dev_humor_daily",
+    interactionType: "liked",
+    watchPercentage: 95,
+    liked: true,
+    saved: false,
+    shared: true,
+    timestamp: "2025-03-10T10:30:00Z",
+    extractedTopics: ["Java", "programming", "debugging", "developer humor"],
+    inferredConcepts: ["Software Development", "Programming Culture"]
+  },
+  {
+    id: "reel-002",
+    title: "Day in the life of a Software Engineer",
+    description: "Follow a senior software engineer through their daily routine at a tech company. Morning standup, code reviews, pair programming sessions, and debugging production issues.",
+    category: "Software Engineering Lifestyle",
+    creator: "tech_life_vlogger",
+    interactionType: "saved",
+    watchPercentage: 100,
+    liked: true,
+    saved: true,
+    shared: false,
+    timestamp: "2025-03-11T14:15:00Z",
+    extractedTopics: ["software engineering", "daily routine", "tech company", "code review"],
+    inferredConcepts: ["Developer Career", "Software Engineering Practice"]
+  },
+  {
+    id: "reel-003",
+    title: "Coding interview be like...",
+    description: "When the interviewer asks you to invert a binary tree on a whiteboard and you forgot everything you studied. The gap between LeetCode and real interviews.",
+    category: "Coding Interview",
+    creator: "interview_memes",
+    interactionType: "liked",
+    watchPercentage: 88,
+    liked: true,
+    saved: false,
+    shared: true,
+    timestamp: "2025-03-12T09:45:00Z",
+    extractedTopics: ["coding interview", "data structures", "algorithms", "whiteboard"],
+    inferredConcepts: ["Technical Interviews", "DSA"]
+  },
+  {
+    id: "reel-004",
+    title: "Best laptops for developers in 2025",
+    description: "Comparing MacBook Pro M4, ThinkPad X1, and Dell XPS for software development. RAM, CPU benchmarks, keyboard quality, and display comparison for coding workflows.",
+    category: "Hardware",
+    creator: "tech_reviewer_pro",
+    interactionType: "viewed",
+    watchPercentage: 72,
+    liked: false,
+    saved: true,
+    shared: false,
+    timestamp: "2025-03-13T16:00:00Z",
+    extractedTopics: ["laptop", "hardware", "MacBook", "ThinkPad", "developer tools"],
+    inferredConcepts: ["Developer Hardware", "Tech Equipment"]
+  },
+  {
+    id: "reel-005",
+    title: "GPT-5 can now write entire applications",
+    description: "OpenAI just released GPT-5 and it can build full-stack applications from a single prompt. We test its capabilities on real-world coding tasks and compare with previous models.",
+    category: "AI Technology",
+    creator: "ai_news_hub",
+    interactionType: "liked",
+    watchPercentage: 85,
+    liked: true,
+    saved: false,
+    shared: false,
+    timestamp: "2025-03-14T11:20:00Z",
+    extractedTopics: ["AI", "GPT", "LLM", "code generation", "OpenAI"],
+    inferredConcepts: ["Artificial Intelligence", "AI Tools"]
+  },
+  {
+    id: "reel-006",
+    title: "How I cracked FAANG in 6 months",
+    description: "My complete placement preparation strategy including DSA practice schedule, system design study plan, behavioral interview tips, and the resources that actually helped.",
+    category: "Career/Placement",
+    creator: "placement_guide",
+    interactionType: "saved",
+    watchPercentage: 100,
+    liked: true,
+    saved: true,
+    shared: true,
+    timestamp: "2025-03-15T08:30:00Z",
+    extractedTopics: ["placement", "FAANG", "DSA", "system design", "career"],
+    inferredConcepts: ["Developer Career", "Technical Interview Preparation"]
+  },
+  {
+    id: "reel-007",
+    title: "Speed running Elden Ring with code",
+    description: "Using Python scripts and memory manipulation to speedrun Elden Ring. How programming concepts apply to game hacking and reverse engineering.",
+    category: "Gaming",
+    creator: "code_gamer",
+    interactionType: "viewed",
+    watchPercentage: 60,
+    liked: false,
+    saved: false,
+    shared: false,
+    timestamp: "2025-03-16T20:00:00Z",
+    extractedTopics: ["gaming", "Python", "reverse engineering", "speedrun"],
+    inferredConcepts: ["Gaming", "Programming Application"]
+  },
+  {
+    id: "reel-008",
+    title: "Building a real-time chat app with WebSockets",
+    description: "Complete tutorial on building a scalable real-time chat application using Node.js, Socket.io, and React. Covers authentication, message persistence, and deployment.",
+    category: "Java Programming",
+    creator: "fullstack_dev_tips",
+    interactionType: "liked",
+    watchPercentage: 92,
+    liked: true,
+    saved: true,
+    shared: false,
+    timestamp: "2025-03-17T13:45:00Z",
+    extractedTopics: ["Node.js", "WebSockets", "React", "full-stack", "real-time"],
+    inferredConcepts: ["Web Development", "Full-Stack Engineering"]
+  }
+];
+
+export const DEMO_USER = {
+  id: "demo-user-001",
+  name: "Demo Student",
+  email: "demo@example.com"
+};

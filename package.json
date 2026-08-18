@@ -1,0 +1,1 @@
+{"name":"the-algorithm-knows-you-frontend","version":"2.0.0","private":true,"description":"Frontend-only personalized Reel analysis and recommendation website","scripts":{"dev":"cd client && npm run dev","build":"cd client && npm run build","preview":"cd client && npm run preview"}}

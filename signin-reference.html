@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .login-card {
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    max-width: 90vw;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+    padding: 44px 40px 36px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  .login-card.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  }
+
+  .login-card h1 {
+    font-size: 26px;
+    color: #1f1f1f;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .login-card p {
+    font-size: 14px;
+    color: #8a8a8a;
+    margin-bottom: 30px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 15px;
+    color: #222;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    outline: none;
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .field input:focus {
+    border-color: #ffd700;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.25);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f1f1f;
+    background: #ffd700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 6px;
+  }
+
+  .btn:hover { background: #ffc400; }
+  .btn:active { transform: translateY(1px); }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    font-size: 13px;
+  }
+
+  .card-footer a {
+    color: #6b6b6b;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .card-footer a:hover { color: #1f1f1f; }
+
+  #videoOverlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50vw;
+    height: 50vh;
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  #rawVideo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h1>Welcome back</h1>
+    <p>Sign in to continue</p>
+
+    <form id="loginForm" onsubmit="event.preventDefault(); alert('Demo login: signed in!');">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn">Log in</button>
+
+      <div class="card-footer">
+        <a href="#">Forgot password?</a>
+        <a href="#">Sign up</a>
+      </div>
+    </form>
+  </div>
+
+  <canvas id="videoOverlay"></canvas>
+
+  <video id="rawVideo" src="v1.mp4" muted autoplay playsinline></video>
+
+<script>
+  (function () {
+    var video = document.getElementById('rawVideo');
+    var canvas = document.getElementById('videoOverlay');
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    var WORK_W = 1280;
+    var WORK_H = 720;
+
+    var KEY_R = 120, KEY_G = 254, KEY_B = 155;
+    var THRESHOLD = 45;
+    var SOFTNESS = 35;
+
+    var last = 0;
+    var maxW = WORK_W * 2;
+    var off = document.createElement('canvas');
+    off.width = WORK_W;
+    off.height = WORK_H;
+    var octx = off.getContext('2d', { willReadFrequently: true });
+
+    canvas.width = WORK_W;
+    canvas.height = WORK_H;
+
+    function process(now) {
+      requestAnimationFrame(process);
+      if (now - last < 40) return;
+      last = now;
+
+      if (video.readyState < 2) return;
+
+      try {
+        octx.drawImage(video, 0, 0, WORK_W, WORK_H);
+        var data = octx.getImageData(0, 0, WORK_W, WORK_H);
+        var d = data.data;
+
+        for (var i = 0; i < d.length; i += 4) {
+          var r = d[i], g = d[i + 1], b = d[i + 2];
+
+          var dr = r - KEY_R, dg = g - KEY_G, db = b - KEY_B;
+          var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+          var alpha = (dist - THRESHOLD) / SOFTNESS;
+          alpha = alpha < 0 ? 0 : (alpha > 1 ? 1 : alpha);
+
+          if (alpha === 0) {
+            d[i + 3] = 0;
+          } else {
+            if (alpha < 1) {
+              d[i + 3] = (alpha * 255) | 0;
+              if (g > r && g > b) {
+                d[i + 1] = r > b ? r : b;
+              }
+            } else if (g > r && g > b) {
+              d[i + 1] = r > b ? r : b;
+            }
+          }
+        }
+
+        octx.putImageData(data, 0, 0);
+        ctx.clearRect(0, 0, WORK_W, WORK_H);
+        ctx.drawImage(off, 0, 0);
+      } catch (e) {}
+    }
+
+    video.addEventListener('loadeddata', function () {
+      requestAnimationFrame(process);
+    });
+
+    var overlay = document.getElementById('videoOverlay');
+    overlay.style.transition = 'opacity 0.8s ease';
+    video.addEventListener('ended', function () {
+      overlay.style.opacity = 0;
+    });
+
+    var card = document.querySelector('.login-card');
+    var shown = false;
+    video.addEventListener('timeupdate', function () {
+      if (!shown && video.currentTime >= 2) {
+        shown = true;
+        card.classList.add('visible');
+      }
+    });
+    if (video.currentTime >= 2) {
+      card.classList.add('visible');
+    }
+  })();
+</script>
+
+</body>
+</html>
